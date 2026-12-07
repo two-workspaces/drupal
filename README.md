@@ -35,7 +35,7 @@
 
 **Custom domain.** Add it to the service in Railway, then list it in `DRUPAL_TRUSTED_HOSTS` (comma-separated, e.g. `example.com,www.example.com`) and redeploy. Drupal answers any other Host with a 400.
 
-**Email.** Set `DRUPAL_MAILER_DSN` to an SMTP address such as `smtp://user:password@smtp.example.com:587` (URL-encode special characters in the password) to send password resets and notifications through core's mailer. Without it the site sends no email. Railway allows outbound SMTP on paid plans only; on the Free plan, use an email API provider's SMTP relay on port 2525 if it offers one.
+**Email.** Set `DRUPAL_MAILER_DSN` to an SMTP address such as `smtp://user:password@smtp.example.com:587` (URL-encode special characters in the password) to send password resets and notifications through core's mailer. Without it the site sends no email. Railway opens outbound SMTP on the Pro plan only; on Free, Trial and Hobby, send through an email provider's Drupal module that uses its HTTPS API (add it in `modules.txt`, below).
 
 **Modules and themes.** Drupal installs extra modules with Composer, and anything added to a running container is lost at the next redeploy. To add some, eject the template's repo to your own GitHub (the service's **Settings > Source**), list the Composer packages in `modules.txt` (for example `drupal/admin_toolbar` or `drupal/pathauto`), and push. Then enable them under **Extend**.
 
