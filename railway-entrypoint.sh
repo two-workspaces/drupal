@@ -63,7 +63,7 @@ for i in $(seq 150); do
 done
 
 # Drush runs as Apache's user so the files it creates stay writable for the site.
-drush() { (cd /opt/drupal && HOME=/tmp/drush runuser -u www-data -- php -d memory_limit=512M vendor/drush/drush/drush "$@"); }
+drush() { (cd /opt/drupal && HOME=/tmp/drush runuser -u www-data -- php -d memory_limit=512M vendor/drush/drush/drush.php "$@"); }
 mkdir -p /tmp/drush && chown www-data: /tmp/drush
 
 # Drupal records the end of an install as install_task = done in its state. Tables without
