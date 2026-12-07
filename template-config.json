@@ -42,6 +42,11 @@
           "description": "Site name, set at install only: change it under Configuration > Basic site settings.",
           "isOptional": true
         },
+        "DRUPAL_RECIPES": {
+          "defaultValue": "page_content_type article_tags article_comment",
+          "description": "Core recipes applied at install (Basic page, Article with tags and comments). \"none\" skips them.",
+          "isOptional": true
+        },
         "DRUPAL_HASH_SALT": {
           "defaultValue": "${{secret(64, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
           "description": "Signs logins, reset links and forms. Generated; changing it signs everyone out.",

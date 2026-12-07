@@ -86,7 +86,7 @@ if [ "$installed" != t ]; then
 		notice "Set DRUPAL_ADMIN_PASSWORD" "The service variable <b>DRUPAL_ADMIN_PASSWORD</b> is empty or shorter than 12 characters. It becomes the password of the first administrator when the site is installed. Set a long one (the template generates one) and redeploy."
 	fi
 	# Core needs the pg_trgm extension on PostgreSQL; the template's user is the superuser.
-	q 'create extension if not exists pg_trgm' >/dev/null
+	PGOPTIONS='-c client_min_messages=warning' q 'create extension if not exists pg_trgm' >/dev/null
 	log "first boot: installing Drupal ${DRUPAL_VERSION} (a minute or two)"
 	if ! drush site:install "${DRUPAL_PROFILE:-standard}" -y \
 		--site-name="${DRUPAL_SITE_NAME:-Drupal}" \
@@ -99,6 +99,18 @@ if [ "$installed" != t ]; then
 	fi
 	if [ "$(q "select count(*) from key_value where collection = 'state' and name = 'install_task' and convert_from(value, 'UTF8') like '%\"done\"%'" 2>/dev/null)" != 1 ]; then
 		notice "The install did not finish" "Drupal's installer stopped before the end; the deploy logs show why. Redeploy to try again: an unfinished install is cleared first."
+	fi
+	# Since Drupal 11.3 the Standard profile ships no content types: core adds them as
+	# recipes. Apply the ones the old Standard install had (Basic page, Article with tags,
+	# images and comments), or the list in DRUPAL_RECIPES ("none" skips them).
+	recipes="${DRUPAL_RECIPES:-page_content_type article_tags article_comment}"
+	if [ "$recipes" != none ]; then
+		for r in $recipes; do
+			case "$r" in */*) path=$r ;; *) path=core/recipes/$r ;; esac
+			log "applying recipe $path"
+			drush recipe "$path" 2>&1 | grep -v -e '^ *$' | tail -n 3 || true
+		done
+		drush cache:rebuild >/dev/null 2>&1 || true
 	fi
 	# Only the admin creates accounts (the standard profile lets visitors register and wait
 	# for approval, which invites spam sign-ups).

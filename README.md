@@ -33,6 +33,8 @@
 
 **Sign in.** Wait for the first deploy to finish (the install takes a minute or two), open the service's domain and go to `/user/login`. The username is `admin` (`DRUPAL_ADMIN_USER`) and the password is `DRUPAL_ADMIN_PASSWORD` from the Drupal service's **Variables** tab. Change it in Drupal afterwards: editing the variable later has no effect.
 
+**Content types.** Since Drupal 11.3 the Standard install comes without content types, and core adds them as recipes. This template applies the Basic page, Article (with tags and image) and Article comments recipes at install, so the site starts the way older Drupal sites did. Set `DRUPAL_RECIPES` before the first deploy to choose others from `core/recipes` (for example `page_content_type editorial_workflow`), or `none`.
+
 **Custom domain.** Add it to the service in Railway, then list it in `DRUPAL_TRUSTED_HOSTS` (comma-separated, e.g. `example.com,www.example.com`) and redeploy. Drupal answers any other Host with a 400.
 
 **Email.** Set `DRUPAL_MAILER_DSN` to an SMTP address such as `smtp://user:password@smtp.example.com:587` (URL-encode special characters in the password) to send password resets and notifications through core's mailer. Without it the site sends no email. Railway opens outbound SMTP on the Pro plan only; on Free, Trial and Hobby, send through an email provider's Drupal module that uses its HTTPS API (add it in `modules.txt`, below).
