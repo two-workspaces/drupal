@@ -23,6 +23,8 @@ $settings['config_sync_directory'] = '/opt/drupal/data/config/sync';
 $settings['file_private_path'] = '/opt/drupal/data/private';
 $settings['file_temp_path'] = '/tmp';
 $settings['update_free_access'] = FALSE;
+// Keep browsers' HTML5 form checks on (today's behaviour; Drupal 12 changes the default).
+$settings['enable_html5_validation'] = TRUE;
 $settings['allow_authorize_operations'] = FALSE;
 $settings['file_scan_ignore_directories'] = ['node_modules', 'bower_components'];
 $settings['entity_update_batch_size'] = 50;
