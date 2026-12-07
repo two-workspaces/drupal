@@ -1,0 +1,7 @@
+{
+  "name": "Drupal",
+  "description": "Drupal 11 CMS with Postgres: admin made at install, files kept.",
+  "category": "CMS",
+  "image": "https://raw.githubusercontent.com/two-workspaces/drupal/main/icon.png",
+  "short_name": "Drupal"
+}

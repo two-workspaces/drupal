@@ -1,0 +1,7 @@
+# Extra Drupal modules and themes built into the image: composer package names, one per
+# line, optionally with a version constraint, e.g.
+#   drupal/admin_toolbar
+#   drupal/pathauto:^1.13
+#   drupal/smtp
+# Fork the template's repo (Railway's "Eject"), add lines here and redeploy, then enable
+# the modules under Extend. Modules installed any other way are lost at the next redeploy.

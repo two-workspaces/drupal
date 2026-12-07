@@ -1,0 +1,189 @@
+{
+  "services": {
+    "35acef39-f6d2-45a6-be5d-cee54da328e3": {
+      "icon": "https://raw.githubusercontent.com/two-workspaces/drupal/main/icon.png",
+      "name": "Drupal",
+      "build": {
+        "dockerfilePath": "Dockerfile"
+      },
+      "deploy": {
+        "startCommand": null,
+        "healthcheckPath": "/healthz",
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10
+      },
+      "source": {
+        "repo": "https://github.com/two-workspaces/drupal",
+        "rootDirectory": null
+      },
+      "variables": {
+        "PORT": {
+          "defaultValue": "8080",
+          "description": "Port Apache listens on; leave it at 8080.",
+          "isOptional": false
+        },
+        "DRUPAL_ADMIN_USER": {
+          "defaultValue": "admin",
+          "description": "Username of the first administrator, set at install only.",
+          "isOptional": true
+        },
+        "DRUPAL_ADMIN_PASSWORD": {
+          "defaultValue": "${{secret(24, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Password of the first administrator (12+ characters), set at install only: change it in Drupal afterwards.",
+          "isOptional": false
+        },
+        "DRUPAL_ADMIN_EMAIL": {
+          "defaultValue": "admin@example.com",
+          "description": "Email of the first administrator and the site, set at install only.",
+          "isOptional": true
+        },
+        "DRUPAL_SITE_NAME": {
+          "defaultValue": "Drupal",
+          "description": "Site name, set at install only: change it under Configuration > Basic site settings.",
+          "isOptional": true
+        },
+        "DRUPAL_HASH_SALT": {
+          "defaultValue": "${{secret(64, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Signs logins, reset links and forms. Generated; changing it signs everyone out.",
+          "isOptional": false
+        },
+        "DRUPAL_TRUSTED_HOSTS": {
+          "defaultValue": "",
+          "description": "Custom domains the site answers to, comma-separated (www.example.com). The Railway domain is always allowed.",
+          "isOptional": true
+        },
+        "DRUPAL_MAILER_DSN": {
+          "defaultValue": "",
+          "description": "Outgoing email, e.g. smtp://user:pass@smtp.example.com:587. Empty = no email.",
+          "isOptional": true
+        },
+        "PGHOST": {
+          "defaultValue": "${{Postgres.PGHOST}}",
+          "description": "Postgres host on the private network; leave as is.",
+          "isOptional": false
+        },
+        "PGPORT": {
+          "defaultValue": "${{Postgres.PGPORT}}",
+          "description": "Postgres port; leave as is.",
+          "isOptional": false
+        },
+        "PGUSER": {
+          "defaultValue": "${{Postgres.PGUSER}}",
+          "description": "Database user, wired to the bundled Postgres; leave as is.",
+          "isOptional": false
+        },
+        "PGPASSWORD": {
+          "defaultValue": "${{Postgres.PGPASSWORD}}",
+          "description": "Database password, wired to the bundled Postgres; leave as is.",
+          "isOptional": false
+        },
+        "PGDATABASE": {
+          "defaultValue": "${{Postgres.PGDATABASE}}",
+          "description": "Database name, wired to the bundled Postgres; leave as is.",
+          "isOptional": false
+        },
+        "RAILWAY_HEALTHCHECK_TIMEOUT_SEC": {
+          "defaultValue": "600",
+          "description": "The first boot installs Drupal before the site opens; this gives it time.",
+          "isOptional": false
+        }
+      },
+      "networking": {
+        "serviceDomains": {
+          "<hasDomain>:8080": {
+            "port": 8080
+          }
+        },
+        "tcpProxies": {}
+      },
+      "volumeMounts": {
+        "934f7f88-c7b3-4036-9149-68c82aa84cae": {
+          "mountPath": "/opt/drupal/data"
+        }
+      }
+    },
+    "4593828e-02d7-427e-b8f6-9f2445860589": {
+      "icon": "https://devicons.railway.com/i/postgresql.svg",
+      "name": "Postgres",
+      "build": {},
+      "deploy": {
+        "requiredMountPath": "/var/lib/postgresql/data"
+      },
+      "source": {
+        "image": "ghcr.io/railwayapp-templates/postgres-ssl:17"
+      },
+      "variables": {
+        "PGDATA": {
+          "defaultValue": "/var/lib/postgresql/data/pgdata",
+          "description": "Location where the database will be initialized",
+          "isOptional": false
+        },
+        "PGHOST": {
+          "defaultValue": "${{RAILWAY_PRIVATE_DOMAIN}}",
+          "description": "Railway Private Domain Name.",
+          "isOptional": false
+        },
+        "PGPORT": {
+          "defaultValue": "5432",
+          "description": "Port to connect to Postgres.",
+          "isOptional": false
+        },
+        "PGUSER": {
+          "defaultValue": "${{ POSTGRES_USER }}",
+          "description": "Required variable for Data panel",
+          "isOptional": false
+        },
+        "PGDATABASE": {
+          "defaultValue": "${{POSTGRES_DB}}",
+          "description": "Required variable for the data panel.",
+          "isOptional": false
+        },
+        "PGPASSWORD": {
+          "defaultValue": "${{POSTGRES_PASSWORD}}",
+          "description": "Required variable for Data panel",
+          "isOptional": false
+        },
+        "POSTGRES_DB": {
+          "defaultValue": "drupal",
+          "description": "Default database created when image is started.",
+          "isOptional": false
+        },
+        "DATABASE_URL": {
+          "defaultValue": "postgresql://${{PGUSER}}:${{POSTGRES_PASSWORD}}@${{RAILWAY_PRIVATE_DOMAIN}}:5432/${{PGDATABASE}}",
+          "description": "URL to connect to Postgres database.",
+          "isOptional": false
+        },
+        "POSTGRES_USER": {
+          "defaultValue": "postgres",
+          "description": "User to connect to Postgres DB",
+          "isOptional": false
+        },
+        "SSL_CERT_DAYS": {
+          "defaultValue": "820",
+          "description": "SSL certificate expiry in days.",
+          "isOptional": true
+        },
+        "POSTGRES_PASSWORD": {
+          "defaultValue": "${{ secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\") }}",
+          "description": "Password to connect to DB",
+          "isOptional": false
+        },
+        "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": {
+          "defaultValue": "60",
+          "description": "Allow Postgres to cleanly shut down",
+          "isOptional": false
+        }
+      },
+      "networking": {
+        "serviceDomains": {},
+        "tcpProxies": {}
+      },
+      "volumeMounts": {
+        "a371afb3-c388-4ce3-b631-9eee708b71d1": {
+          "mountPath": "/var/lib/postgresql/data"
+        }
+      }
+    }
+  },
+  "buckets": {}
+}
