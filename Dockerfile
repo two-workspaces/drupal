@@ -18,7 +18,7 @@ RUN set -eux; \
 	extra="$(grep -v -e '^#' -e '^[[:space:]]*$' /tmp/modules.txt || true)"; \
 	COMPOSER_HOME=/tmp/composer composer require --no-interaction --no-progress --update-with-dependencies drush/drush:^13 $extra; \
 	rm -rf /tmp/composer /tmp/modules.txt; \
-	drush --version
+	head -1 vendor/drush/drush/drush | grep -q php; php vendor/drush/drush/drush --version
 
 COPY settings.php /opt/drupal/web/sites/default/settings.php
 RUN set -eux; \

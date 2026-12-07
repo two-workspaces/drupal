@@ -3,5 +3,6 @@
   "description": "Drupal 11 CMS with Postgres: admin made at install, files kept.",
   "category": "CMS",
   "image": "https://raw.githubusercontent.com/two-workspaces/drupal/main/icon.png",
-  "short_name": "Drupal"
+  "short_name": "Drupal",
+  "id": "45c8cf3a-f6f7-4100-a8b3-4b35ae58d5ce"
 }
